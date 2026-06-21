@@ -1,0 +1,73 @@
+---
+interface Props {
+  number: string;
+  name: string;
+  description: string;
+  tags: string[];
+  url?: string;
+}
+
+const { number, name, description, tags, url } = Astro.props;
+---
+
+<a class="project-card" href={url || '#'} target={url ? '_blank' : undefined} rel="noopener noreferrer">
+  <div class="number">{number}</div>
+  <div class="name">{name}</div>
+  <p class="desc">{description}</p>
+  <div class="tags">
+    {tags.map(tag => <span class="tag">{tag}</span>)}
+  </div>
+</a>
+
+<style>
+  .project-card {
+    display: block;
+    background: var(--bg);
+    padding: 2rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.2s;
+    min-height: 180px;
+  }
+
+  .project-card:hover {
+    background: var(--surface);
+  }
+
+  .number {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--dim);
+    margin-bottom: 1rem;
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    font-family: var(--font-mono);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--dim);
+    border-radius: 3px;
+    color: var(--muted);
+  }
+</style>

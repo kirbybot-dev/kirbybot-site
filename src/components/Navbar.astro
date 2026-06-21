@@ -1,0 +1,86 @@
+---
+const links = [
+  { href: '/#about', label: 'Sobre mí' },
+  { href: '/#projects', label: 'Proyectos' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/#links', label: 'Links' },
+];
+---
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">KirbyBot<span class="dot">.</span></a>
+    <div class="nav-links">
+      {links.map(link => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<style>
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 8, 8, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .dot {
+    color: var(--green);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 640px) {
+    .nav-inner {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .nav-links {
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+    }
+  }
+</style>
